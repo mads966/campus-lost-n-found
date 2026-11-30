@@ -1,11 +1,13 @@
 
 #tkinter popup documentation: https://www.w3schools.com/python/python_tkinter.asp
 import tkinter as tk
+from tkinter import messagebox
 
+loginAttempts = 3
 def login_popup():
   #Creat popup window
   popup = tk.TopLevel(root)
-  popup.geometry("400x20")
+  popup.geometry("400x200")
   popup.title("Login Window")
   
   #Add login label
@@ -13,15 +15,20 @@ def login_popup():
   loginLabel.pack()
   
   #Add in field for user input
-  usernameLabel = tk.Label(popup, text="Username", font = ("Times New Roman", 20"))
+  credentialsLabel = tk.Label(popup, text= "Enter Username and Password", front = ("Times New Roman", 25), padx=10, pady=30) )
+  credentialsLabel.pack()
+  
+  usernameLabel = tk.Label(popup, text="Username", font=("Times New Roman", 20))
   usernameLabel.pack()
   usernameEntry = tk.Entry(popup)
   usernameEntry.pack()
   
-  passwordLabel = tk.Label(popup, text= "Password", font = ("Times New Roman", 20"))
+  passwordLabel = tk.Label(popup, text= "Password", font = ("Times New Roman", 20))
   passwordLabel.pack()
   passwordEntry = tk.Entry(popup)
   passwordEntry.pack()
+
+  loginCounter = tk.Label(popup, text= "Attempts Left: "+str(loginAttempts), font=("Times New Roman", 15))
                
   loginButton =  tk.Button(popup, tex="Login", command = getLoginInfo)
           
@@ -31,9 +38,23 @@ def login_popup():
   signUpButton = tk.Button(popup, text="Sign up", comman = sign_up)
   signUpButton.pack()
 
+  popup.mainloop()
 #Retrieve user login info
 def getLoginInfo():
-            
+  global loginAttempts
+  username = usernameEntry.get()
+  password = passwordEntry.get()
+  #Check if username and password are correct
+
+  #if not correct
+  if loginAttempts > 0:
+    credentialsLabel.config(text = "Incorrect username or password", fg = "red")  #Update credentials label
+    usernameEntry.delete(0, tk.END)                                #Clear text box
+    passwordEntry.delete(0, tk.END)
+    loginAttempts-=1
+    loginCounter.config(text= "Attempts Left: "+str(loginAttempts))
+  else:
+    messagebox.showerror("Error", "You have run out of login attempts. Please try again after 1 hour")
   
 def login():
   
