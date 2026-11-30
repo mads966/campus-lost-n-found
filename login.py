@@ -25,7 +25,7 @@ def login():
   
   passwordLabel = tk.Label(popup, text= "Password", font = ("Times New Roman", 20))
   passwordLabel.pack(pady = 5)
-  passwordEntry = tk.Entry(popup)
+  passwordEntry = tk.Entry(popup, show="*")
   passwordEntry.pack(pady = 10)
                
   loginButton =  tk.Button(popup, tex="Login", command = getLoginInfo)
