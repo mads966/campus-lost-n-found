@@ -28,7 +28,7 @@ def login():
   passwordEntry = tk.Entry(popup, show="*")
   passwordEntry.pack(pady = 10)
                
-  loginButton =  tk.Button(popup, tex="Login", command = getLoginInfo)
+  loginButton =  tk.Button(popup, tex="Login", command = lambda:getLoginInfo(usernameEntry, passwordEntry))
   loginButton.pack(pady = 10)
 
   
@@ -42,7 +42,7 @@ def login():
 
   popup.mainloop()
 #Retrieve user login info
-def getLoginInfo():
+def getLoginInfo(usernameEntry, passwordEntry):
   global loginAttempts
   username = usernameEntry.get()
   password = passwordEntry.get()
