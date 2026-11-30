@@ -37,13 +37,34 @@ def sign_up():
 
 
 
-def get_sign_up_info():
-  #Check is username matches on in the database
+def get_sign_up_info(usernameEntry, passwordEntry, verifyPasswordEntry, emailEntry,
+                     usernameLabel, verifyPasswordLabel, emailLabel):
+  # Retrieve user input
+  username = usernameEntry.get()
+  password = passwordEntry.get()
+  verifyPassword = verifyPasswordEntry.get()
+  email = emailEntry.get()
 
-  #Check if password verification matches
+  # Check if username already exists
+  if username in usernames:
+    usernameLabel.configure(text="This username is taken", fg="red")
+  else:
+    usernameLabel.configure(text="Username accepted", fg="green")
 
-  #Check if user inserted contact info
+  # Check if passwords match
+  if password != verifyPassword:
+    verifyPasswordLabel.configure(text="Password Does Not Match", fg="red")
+  else:
+    verifyPasswordLabel.configure(text="Passwords Match", fg="green")
 
-  #Check if contact info matches one in the database
+  # Check if email already exists
+  if email in emails:
+    emailLabel.configure(text="There is already an account associated with this email", fg="red")
 
-  #Check 
+  # Check if email is valid
+  elif not re.match(r"^[\w.+-]+@[\w-]+\.[\w.-]+$", email):
+    emailLabel.configure(text="Please insert a valid email address", fg="red")
+
+  else:
+    emailLabel.configure(text="Valid Email", fg="green")
+
