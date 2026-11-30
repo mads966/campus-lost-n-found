@@ -3,10 +3,13 @@ from tkinter import messagebox
 import database
 import re
 import sqlite3
+from login import login_bp
 
 app = Flask(__name__)
 
+app.register_blueprint(login_bp)
 database.initialize_database()
+
 
 @app.route("/")
 def home():
