@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 loginAttempts = 3
-def login_popup():
+def login():
   #Creat popup window
   popup = tk.TopLevel(root)
   popup.geometry("400x200")
@@ -60,10 +60,6 @@ def getLoginInfo():
     messagebox.showerror("Error", "You have run out of login attempts. Please try again after 10 minutes")
     popup.after(600000, popup.destroy)
     
-  
-def login():
-
-
 
 def sign_up():
   popup.destroy()
