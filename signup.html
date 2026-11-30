@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="signup-container">
+
+        <h1>Sign Up</h1>
+
+        {% if success_message %}
+            <p class="success">{{ success_message }}</p>
+        {% endif %}
+
+        <form method="POST" action="/signup">
+
+            <label>Insert Username</label>
+            <input type="text" name="username" required>
+
+            {% if username_message %}
+                <p class="message">{{ username_message }}</p>
+            {% endif %}
+
+
+            <label>Insert Password</label>
+            <input type="password" name="password" required>
+
+
+            <label>Verify Password</label>
+            <input type="password" name="verifyPassword" required>
+
+            {% if password_message %}
+                <p class="message">{{ password_message }}</p>
+            {% endif %}
+
+
+            <label>Input Email</label>
+            <input type="email" name="email" required>
+
+            {% if email_message %}
+                <p class="message">{{ email_message }}</p>
+            {% endif %}
+
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>Already have an account? <a href="/">Login</a></p>
+
+    </div>
+
+</body>
+</html>
