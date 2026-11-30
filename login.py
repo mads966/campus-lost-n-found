@@ -1,67 +1,77 @@
 
 #tkinter popup documentation: https://www.w3schools.com/python/python_tkinter.asp
-import tkinter as tk
-from tkinter import messagebox
+from flask import Blueprint, render_template, request, session, redirect, url_for
+import database
+import time
 
-loginAttempts = 3
+login_bp = Blueprint("login", __name__)
+
+MAX_ATTEMPTS = 3
+LOCKOUT_TIME = 600  # 10 minutes
+
+
+@login_bp.route("/login", methods=["GET", "POST"])
 def login():
-  #Creat popup window
-  popup = tk.TopLevel(root)
-  popup.geometry("400x200")
-  popup.title("Login Window")
-  
-  #Add login label
-  loginLabel = tk.Label(popup, text="Login", font=("Times New Roman", 30))
-  loginLabel.pack()
-  
-  #Add in field for user input
-  credentialsLabel = tk.Label(popup, text= "Enter Username and Password", front = ("Times New Roman", 25), padx=10, pady=30) )
-  credentialsLabel.pack()
-  
-  usernameLabel = tk.Label(popup, text="Username", font=("Times New Roman", 20))
-  usernameLabel.pack(pady = 5)
-  usernameEntry = tk.Entry(popup)
-  usernameEntry.pack(pady = 10)
-  
-  passwordLabel = tk.Label(popup, text= "Password", font = ("Times New Roman", 20))
-  passwordLabel.pack(pady = 5)
-  passwordEntry = tk.Entry(popup, show="*")
-  passwordEntry.pack(pady = 10)
-               
-  loginButton =  tk.Button(popup, tex="Login", command = lambda:getLoginInfo(usernameEntry, passwordEntry))
-  loginButton.pack(pady = 10)
 
-  
-  loginCounter = tk.Label(popup, text= "Attempts Left: "+str(loginAttempts), font=("Times New Roman", 15))
-  loginCounter.pack()
+    # Check whether user is currently locked out
+    lockout_until = session.get("lockout_until", 0)
 
-  #Add signUp button
-  signUpLabel = tk.Label(popup, text = "Don't have an accunt?", font = ("Times New Roman", 15),)
-  signUpButton = tk.Button(popup, text="Sign up", command = sign_up)
-  signUpButton.pack()
+    if time.time() < lockout_until:
+        remaining_time = int(lockout_until - time.time())
 
-  popup.mainloop()
-#Retrieve user login info
-def getLoginInfo(usernameEntry, passwordEntry):
-  global loginAttempts
-  username = usernameEntry.get()
-  password = passwordEntry.get()
-  #Check if username and password are correct
+        return render_template(
+            "login.html",
+            error_message="Too many failed attempts. Please try again later.",
+            remaining_time=remaining_time
+        )
 
-  #if not correct
-  
-  if loginAttempts > 0:
-    credentialsLabel.configure(text = "Incorrect username or password", fg = "red")  #Update credentials label
-    usernameEntry.delete(0, tk.END)                                #Clear text box
-    passwordEntry.delete(0, tk.END)
-    loginAttempts-=1
-    loginCounter.configure(text= "Attempts Left: "+str(loginAttempts))
-  else:
-    messagebox.showerror("Error", "You have run out of login attempts. Please try again after 10 minutes")
-    popup.after(600000, popup.destroy)
-    
+    # Reset attempts after lockout expires
+    if lockout_until:
+        session.pop("lockout_until", None)
+        session["login_attempts"] = 0
 
-def sign_up():
-  popup.destroy()
-  #call signup file
-  
+    if request.method == "POST":
+
+        # Retrieve login information
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        # Check if username and password are correct
+        if database.verify_user(username, password):
+
+            # Reset login attempts
+            session.pop("login_attempts", None)
+            session.pop("lockout_until", None)
+
+            # Store logged-in username
+            session["username"] = username
+
+            return redirect(url_for("home"))
+
+        else:
+            # Increase failed login attempts
+            attempts = session.get("login_attempts", 0) + 1
+            session["login_attempts"] = attempts
+
+            attempts_left = MAX_ATTEMPTS - attempts
+
+            if attempts >= MAX_ATTEMPTS:
+
+                session["lockout_until"] = time.time() + LOCKOUT_TIME
+
+                return render_template(
+                    "login.html",
+                    error_message="You have run out of login attempts. Please try again after 10 minutes.",
+                    attempts_left=0
+                )
+
+            return render_template(
+                "login.html",
+                error_message="Incorrect username or password",
+                attempts_left=attempts_left
+            )
+
+    return render_template(
+        "login.html",
+        attempts_left=MAX_ATTEMPTS
+    )
