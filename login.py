@@ -19,23 +19,25 @@ def login_popup():
   credentialsLabel.pack()
   
   usernameLabel = tk.Label(popup, text="Username", font=("Times New Roman", 20))
-  usernameLabel.pack()
+  usernameLabel.pack(pady = 5)
   usernameEntry = tk.Entry(popup)
-  usernameEntry.pack()
+  usernameEntry.pack(pady = 10)
   
   passwordLabel = tk.Label(popup, text= "Password", font = ("Times New Roman", 20))
-  passwordLabel.pack()
+  passwordLabel.pack(pady = 5)
   passwordEntry = tk.Entry(popup)
-  passwordEntry.pack()
-
-  loginCounter = tk.Label(popup, text= "Attempts Left: "+str(loginAttempts), font=("Times New Roman", 15))
+  passwordEntry.pack(pady = 10)
                
   loginButton =  tk.Button(popup, tex="Login", command = getLoginInfo)
-          
+  loginButton.pack(pady = 10)
+
+  
+  loginCounter = tk.Label(popup, text= "Attempts Left: "+str(loginAttempts), font=("Times New Roman", 15))
+  loginCounter.pack()
 
   #Add signUp button
-  signUpLabel = tk.Label(popup, text = "Don't have an accunt?", font = ("Times New Roman", 15))
-  signUpButton = tk.Button(popup, text="Sign up", comman = sign_up)
+  signUpLabel = tk.Label(popup, text = "Don't have an accunt?", font = ("Times New Roman", 15),)
+  signUpButton = tk.Button(popup, text="Sign up", command = sign_up)
   signUpButton.pack()
 
   popup.mainloop()
@@ -47,14 +49,23 @@ def getLoginInfo():
   #Check if username and password are correct
 
   #if not correct
+  
   if loginAttempts > 0:
-    credentialsLabel.config(text = "Incorrect username or password", fg = "red")  #Update credentials label
+    credentialsLabel.configure(text = "Incorrect username or password", fg = "red")  #Update credentials label
     usernameEntry.delete(0, tk.END)                                #Clear text box
     passwordEntry.delete(0, tk.END)
     loginAttempts-=1
-    loginCounter.config(text= "Attempts Left: "+str(loginAttempts))
+    loginCounter.configure(text= "Attempts Left: "+str(loginAttempts))
   else:
-    messagebox.showerror("Error", "You have run out of login attempts. Please try again after 1 hour")
+    messagebox.showerror("Error", "You have run out of login attempts. Please try again after 10 minutes")
+    popup.after(600000, popup.destroy)
+    
   
 def login():
+
+
+
+def sign_up():
+  popup.destroy()
+  #call signup file
   
