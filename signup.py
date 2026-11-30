@@ -35,7 +35,21 @@ def sign_up():
   emailEntry = tk.Entry(popup)
   emailEntry.pack(pady=5)
 
-
+  # Sign up button
+  signUpButton = tk.Button(
+    popup,
+    text="Create Account",
+    command=lambda: get_sign_up_info(
+      usernameEntry,
+      passwordEntry,
+      verifyPasswordEntry,
+      emailEntry,
+      usernameLabel,
+      verifyPasswordLabel,
+      emailLabel
+    )
+  )
+  signUpButton.pack(pady=10)
 
 def get_sign_up_info(usernameEntry, passwordEntry, verifyPasswordEntry, emailEntry,
                      usernameLabel, verifyPasswordLabel, emailLabel):
