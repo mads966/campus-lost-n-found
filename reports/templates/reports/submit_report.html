@@ -1,0 +1,83 @@
+{% extends "reports/base.html" %}
+{% block title %}Submit Report{% endblock %}
+{% block content %}
+
+<h1>Submit an Item Report</h1>
+<p class="subtitle">
+    Report a lost or found item on campus.
+</p>
+
+<div class="form-card">
+    {% if error %}
+        <div class="error-message">
+            {{error}}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="type">Report Type</label>
+
+            <select id="type" name="type" required>
+                <option value="">Select report type</option>
+
+                <option value="Lost"
+                    {% if form_data.type == "Lost" %}selected{% endif %}>
+                    Lost Item
+                </option>
+
+                <option value="Found"
+                    {% if form_data.type == "Found" %}selected{% endif %}>
+                    Found Item
+                </option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="name">Item Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="e.g. Black water bottle"
+                   value="{{ form_data.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location</label>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Where was the item lost or found?"
+                value="{{ form_data.location }}"
+                required>
+
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Describe the item and identifying features."
+                required>{{ form_data.description}}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">
+                Submit Report
+            </button>
+
+            <a href="{% url 'reports:report_list' %}"
+               class="btn secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

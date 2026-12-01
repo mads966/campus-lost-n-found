@@ -1,0 +1,56 @@
+{% extends "reports/base.html" %}
+{% block title %}Browse Reports{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Lost & Found Reports</h1>
+
+        <p class="subtitle">
+            Browse campus reports to find missing belongings.
+        </p>
+    </div>
+
+    <a href="{% url 'reports:submit_report' %}" class="btn">
+        + Submit Report
+    </a>
+
+</div>
+
+<form method="GET" class="search-form">
+    <input type="search" name="q" aria-label="Search reports"
+           placeholder="Search by item, description, or location..." value="{{ keyword }}">
+    <select name="type" aria-label="Report type">
+        <option value="">All Reports</option>
+        <option value="Lost" {% if report_type == "Lost" %}selected{% endif %}>Lost Items</option>
+        <option value="Found" {% if report_type == "Found" %}selected{% endif %}>Found Items</option>
+    </select>
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'reports:report_list' %}" class="btn secondary">Clear</a>
+</form>
+
+<p class="report-count">{{ items|length }} report{{ items|length|pluralize }} found</p>
+<div class="report-grid">
+    {% for item in items %}
+        <article class="report-card">
+            <div class="report-header">
+                <h2>{{ item.name }}</h2>
+                <span class="badge {{ item.type|lower }}">{{ item.type }}</span>
+            </div>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p class="description">{{ item.description }}</p>
+            <div class="report-footer">
+                <span>Report #{{ item.id }}</span>
+                <span>Status: {{ item.status }}</span>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>No reports found</h2>
+            <p>Try a different search or submit a new report.</p>
+            <a href="{% url 'reports:submit_report' %}" class="btn">Submit a Report</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

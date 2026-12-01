@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Lost & Found{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'reports/reports.css' %}"> 
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="{% url 'reports:report_list' %}">
+                Campus Lost & Found
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'reports:report_list' %}">
+                    Browse Reports
+                </a>
+                <a href="{% url 'reports:submit_report' %}">
+                    Submit Report
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Campus Lost & Found</p>
+    </footer>
+</body>
+</html>
