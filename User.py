@@ -6,22 +6,22 @@ class User:
     self.email = email
     self.permission = permission
 
-  def updateUsername(username):
+  def updateUsername(self, username):
     self.username = username
 
-  def changePassword(passwordHash):
+  def changePassword(self, passwordHash):
     self.passwordHash = passwordHash
 
-  def updateEmail(email):
+  def updateEmail(self, email):
     self.email = email
 
-  def deleteAccount():
+  def deleteAccount(self):
     pass
     
-  def isAdmin():
+  def isAdmin(self):
     return self.permission == "Admin"
 
-  def isUser():
+  def isUser(self):
     return not self.isAdmin()
     
   def flagReport(self, reportID):
