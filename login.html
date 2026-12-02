@@ -1,9 +1,9 @@
-{% csrf_token %}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 
 <body>
@@ -14,7 +14,9 @@
 
         <p>Enter Username and Password</p>
 
-        <form method="POST" action="/login">
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
 
             <!-- Username -->
             <label>Username</label>
@@ -25,20 +27,8 @@
             <input type="password" name="password" required>
 
             <!-- Error message -->
-            {% if error_message %}
-                <p class="message">{{ error_message }}</p>
-            {% endif %}
-
-            <!-- Attempts remaining -->
-            {% if attempts_left is defined %}
-                <p>Attempts Left: {{ attempts_left }}</p>
-            {% endif %}
-
-            <!-- Lockout countdown -->
-            {% if remaining_time is defined %}
-                <p class="message">
-                    Try again in {{ remaining_time }} seconds.
-                </p>
+            {% if errorM %}
+                <p class="message">{{ errorM }}</p>
             {% endif %}
 
             <button type="submit">Login</button>
@@ -46,7 +36,7 @@
         </form>
 
         <p>Don't have an account?</p>
-        <a href="{{ url_for('signup') }}">Sign Up</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
 
     </div>
 
