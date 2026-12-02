@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 from django.contrib.auth import authenticate, login
+from django.contrib.auth.decorators import login_required, user_passes_test
 import re
 
 
@@ -18,7 +19,7 @@ def signup(request):
     emailM = ""
 
     #Check if username is valid
-    if User.objects.filter(username_iexact=username).exists():
+    if User.objects.filter(username__iexact=username).exists():
       usernameM = "This username is taken"
     elif not username:
       usernameM = "Please insert a username"
@@ -33,7 +34,7 @@ def signup(request):
     else:
       passwordM = "Passwords Match"
 
-    if User.objects.filter(email_iexact = email).exists():
+    if User.objects.filter(email__iexact = email).exists():
       emailM = "There is already an account associated with this email"
     elif not re.match(r"^[\w.+-]+@[\w-]+\.[\w.-]+$", email):
       emailM = "Please insert a valid email address"
@@ -42,19 +43,33 @@ def signup(request):
 
     if usernameM == "Valid Username" and passwordM == "Passwords Match" and emailM == "Valid Email":
       user = User.objects.create_user(username = username, password = password, email = email)
+      regular_users = Group.objects.get(name = "RegularUser")
+      user.groups.add(regular_users)
       login(request, user)
-      return render(request, "signup.html", {"usernameM": usernameM, "passwordM": passwordM, "emailM": emailM})
+      return render(request, "base.html", {"usernameM": usernameM, "passwordM": passwordM, "emailM": emailM})
   return render(request, "signup.html")
 
 def user_login(request):
   if request.method =="POST":
     username = request.POST.get("username", "").strip()
-    password = request.POST.get("paswword","")
+    password = request.POST.get("password","")
     user = authenticate(request, username = username, password = password)
     if user is not None:
       login(request, user)
-      return redirect("home")
+      return redirect("base.html")
     else:
       return render(request, "login.html", {"errorM": "Incorrect username or password"})
   return render(request, "login.html")
-# Create your views here.
+
+def is_admin(user):
+  return user.groups.filter(name="Admin").exists()
+
+@login_required
+def submit_report(request):
+  return render(request, "submit_report.html")
+
+@login_required
+@user_passes_test(is_admin)
+def report_list(request):
+  # Admin-only functionality
+  return render(request, "report_list.html"
