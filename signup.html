@@ -1,10 +1,11 @@
-{% csrf_token %}
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Sign Up</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 
 <body>
@@ -13,37 +14,39 @@
 
         <h1>Sign Up</h1>
 
-        {% if success_message %}
-            <p class="success">{{ success_message }}</p>
-        {% endif %}
+        <form method="POST" action="{% url 'signup' %}">
 
-        <form method="POST" action="/signup">
+            {% csrf_token %}
 
+            <!-- Username -->
             <label>Insert Username</label>
             <input type="text" name="username" required>
 
-            {% if username_message %}
-                <p class="message">{{ username_message }}</p>
+            {% if usernameM %}
+                <p class="message">{{ usernameM }}</p>
             {% endif %}
 
 
+            <!-- Password -->
             <label>Insert Password</label>
             <input type="password" name="password" required>
 
 
+            <!-- Verify Password--> 
             <label>Verify Password</label>
             <input type="password" name="verifyPassword" required>
 
-            {% if password_message %}
-                <p class="message">{{ password_message }}</p>
+            {% if passwordM %}
+                <p class="message">{{ passwordM }}</p>
             {% endif %}
 
 
+            <!-- Email -->
             <label>Input Email</label>
             <input type="email" name="email" required>
 
-            {% if email_message %}
-                <p class="message">{{ email_message }}</p>
+            {% if emailM %}
+                <p class="message">{{ emailM }}</p>
             {% endif %}
 
 
@@ -51,7 +54,9 @@
 
         </form>
 
-        <p>Already have an account? <a href="/">Login</a></p>
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
 
     </div>
 
