@@ -72,4 +72,4 @@ def submit_report(request):
 @user_passes_test(is_admin)
 def report_list(request):
   # Admin-only functionality
-  return render(request, "report_list.html"
+  return render(request, "report_list.html")
