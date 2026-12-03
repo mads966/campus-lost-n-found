@@ -46,7 +46,7 @@ def signup(request):
       regular_users = Group.objects.get(name = "RegularUser")
       user.groups.add(regular_users)
       login(request, user)
-      return render(request, "base.html", {"usernameM": usernameM, "passwordM": passwordM, "emailM": emailM})
+      return redirect("reports:report_list")
   return render(request, "accounts/signup.html")
 
 def user_login(request):
@@ -58,7 +58,7 @@ def user_login(request):
       login(request, user)
       return redirect("reports:report_list")
     else:
-      return render(request, "login.html", {"errorM": "Incorrect username or password"})
+      return render(request, "accounts/login.html", {"errorM": "Incorrect username or password"})
   return render(request, "accounts/login.html")
 
 def is_admin(user):
