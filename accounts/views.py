@@ -47,7 +47,7 @@ def signup(request):
       user.groups.add(regular_users)
       login(request, user)
       return render(request, "base.html", {"usernameM": usernameM, "passwordM": passwordM, "emailM": emailM})
-  return render(request, "signup.html")
+  return render(request, "accounts/signup.html")
 
 def user_login(request):
   if request.method =="POST":
@@ -56,10 +56,10 @@ def user_login(request):
     user = authenticate(request, username = username, password = password)
     if user is not None:
       login(request, user)
-      return redirect("base.html")
+      return redirect("reports:report_list")
     else:
       return render(request, "login.html", {"errorM": "Incorrect username or password"})
-  return render(request, "login.html")
+  return render(request, "accounts/login.html")
 
 def is_admin(user):
   return user.groups.filter(name="Admin").exists()
