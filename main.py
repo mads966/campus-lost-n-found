@@ -4,9 +4,18 @@ from database import (
     search_items,
     update_status
 )
+import os
+import django
+from config.permissions import create_groups
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+django.setup()
+
 
 def main():
     initialize_database()
+
+    create_groups()
 
     while True:
         print("\n=== LOST AND FOUND ===")
