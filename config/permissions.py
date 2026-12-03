@@ -11,4 +11,3 @@ def create_groups():
     name="Admin"
   )
 
-  print("User groups initialized.")
