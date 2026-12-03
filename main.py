@@ -6,11 +6,10 @@ from database import (
 )
 import os
 import django
-from config.permissions import create_groups
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
-
+from config.permissions import create_groups
 
 def main():
     initialize_database()
