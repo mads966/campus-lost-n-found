@@ -10,3 +10,5 @@ def create_groups():
   admins, created = Group.objects.get_or_create(
     name="Admin"
   )
+
+  print("User groups initialized.")
