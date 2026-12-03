@@ -47,7 +47,7 @@ def signup(request):
       user.groups.add(regular_users)
       login(request, user)
       return redirect("reports:report_list")
-  return render(request, "accounts/signup.html")
+  return render(request, "accounts/signup.html", {"usernameM":usernameM, "passwordM":passwordM, "emailM":emailM})
 
 def user_login(request):
   if request.method =="POST":
