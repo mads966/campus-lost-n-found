@@ -226,3 +226,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local report database
+lost_and_found.db
+lost_and_found.db-journal
+lost_and_found.db-wal
+lost_and_found.db-shm
