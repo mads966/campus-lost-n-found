@@ -1,23 +1,23 @@
 
 import sqlite3
-
+from contextlib import closing
 DB_NAME = "lost_and_found.db"
 
 def connect(db_name=DB_NAME):
     return sqlite3.connect(db_name)
 
 def initialize_database(db_name=DB_NAME):
-    with connect(db_name) as conn:
+    with closing(connect(db_name)) as conn, conn:
         conn.execute("""
-            CREATE TABLE IF NOT EXISTS items (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                description TEXT NOT NULL,
-                location TEXT NOT NULL,
-                type TEXT NOT NULL,
-                status TEXT NOT NULL DEFAULT 'Open'
-            )
-        """)
+                CREATE TABLE IF NOT EXISTS items (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    description TEXT NOT NULL,
+                    location TEXT NOT NULL,
+                    type TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'Open'
+                )
+            """)
 
 def add_item(name, description, location, item_type,
              db_name=DB_NAME):
@@ -28,7 +28,7 @@ def add_item(name, description, location, item_type,
     if item_type not in ("Lost", "Found"):
         raise ValueError("Type must be Lost or Found")
 
-    with connect(db_name) as conn:
+    with closing(connect(db_name)) as conn, conn:
         cursor = conn.execute("""
             INSERT INTO items
             (name, description, location, type)
@@ -37,7 +37,7 @@ def add_item(name, description, location, item_type,
         return cursor.lastrowid
 
 def search_items(keyword, db_name=DB_NAME):
-    with connect(db_name) as conn:
+    with closing(connect(db_name)) as conn, conn:
         conn.row_factory = sqlite3.Row
         rows = conn.execute("""
             SELECT * FROM items
@@ -50,7 +50,7 @@ def update_status(item_id, status, db_name=DB_NAME):
     if status not in ("Open", "Returned"):
         raise ValueError("Invalid status")
 
-    with connect(db_name) as conn:
+    with closing(connect(db_name)) as conn, conn:
         cursor = conn.execute("""
             UPDATE items SET status = ?
             WHERE id = ?
