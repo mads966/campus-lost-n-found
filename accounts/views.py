@@ -7,6 +7,10 @@ import re
 
 #User documentation https://docs.djangoproject.com/en/6.1/ref/contrib/auth/
 def signup(request):
+  #Setup variables for error/ validating messages user will recieve
+  usernameM = ""
+  passwordM = ""
+  emailM = ""
 
   #Retrieve information from user input in signup file
   if request.method == "POST":                                              
@@ -14,11 +18,6 @@ def signup(request):
     password = request.POST.get("password", "")
     verifyPassword = request.POST.get("verifyPassword", "")
     email = request.POST.get("email", "").strip()
-
-    #Setup variables for error/ validating messages user will recieve
-    usernameM = ""
-    passwordM = ""
-    emailM = ""
 
     #Check if username is valid and assign corresponding message
     if User.objects.filter(username__iexact=username).exists():
@@ -47,7 +46,7 @@ def signup(request):
     #If username, password, and emails are valid, allow user to sign in and login, otherwise realod signup page with error messages
     if usernameM == "Valid Username" and passwordM == "Passwords Match" and emailM == "Valid Email":
       user = User.objects.create_user(username = username, password = password, email = email)
-      regular_users = Group.objects.get(name = "RegularUser")
+      regular_users, created = Group.objects.get_or_create(name="RegularUser")
       user.groups.add(regular_users)
       login(request, user)
       return redirect("reports:report_list")
