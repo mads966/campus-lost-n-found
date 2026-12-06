@@ -46,7 +46,7 @@ def signup(request):
     #If username, password, and emails are valid, allow user to sign in and login, otherwise realod signup page with error messages
     if usernameM == "Valid Username" and passwordM == "Passwords Match" and emailM == "Valid Email":
       user = User.objects.create_user(username = username, password = password, email = email)
-      regular_users = Group.objects.get(name = "RegularUser")
+      regular_users, created = Group.objects.get_or_create(name="RegularUser")
       user.groups.add(regular_users)
       login(request, user)
       return redirect("reports:report_list")
