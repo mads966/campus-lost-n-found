@@ -7,6 +7,10 @@ import re
 
 #User documentation https://docs.djangoproject.com/en/6.1/ref/contrib/auth/
 def signup(request):
+  #Setup variables for error/ validating messages user will recieve
+  usernameM = ""
+  passwordM = ""
+  emailM = ""
 
   #Retrieve information from user input in signup file
   if request.method == "POST":                                              
@@ -14,11 +18,6 @@ def signup(request):
     password = request.POST.get("password", "")
     verifyPassword = request.POST.get("verifyPassword", "")
     email = request.POST.get("email", "").strip()
-
-    #Setup variables for error/ validating messages user will recieve
-    usernameM = ""
-    passwordM = ""
-    emailM = ""
 
     #Check if username is valid and assign corresponding message
     if User.objects.filter(username__iexact=username).exists():
