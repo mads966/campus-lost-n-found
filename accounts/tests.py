@@ -35,6 +35,13 @@ class AccountTests(TestCase):
         self.assertTrue(user.groups.filter(name='RegularUser').exists())
         self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
 
+    def test_signup_without_existing_group(self):
+        Group.objects.filter(name='RegularUser').delete()
+        response = self.client.post(self.signup, self.credentials)
+        self.assertRedirects(response, self.browse, fetch_redirect_response=False)
+        user = User.objects.get(username='student')
+        self.assertTrue(user.groups.filter(name='RegularUser').exists())
+
     def test_signup_rejects_invalid_data(self):
         for changed in ({'verifyPassword': 'wrong'}, {'email': 'invalid'}, {'username': ''}):
             with self.subTest(changed=changed):
