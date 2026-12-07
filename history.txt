@@ -1,0 +1,72 @@
+commit 59affe95f3122659f499f25a39f0eb6ca44a236c Merge pull request #21 from mads966/feature/milestone-5-testing Madison Sujanani Sun Dec 6 16:46:48 2026 -0500
+commit 3d8c634e3da9e5ba2ae434a4500d03a0c2f5136d Document application testing results and exclude local database Madison Sujanani Sun Dec 6 16:42:33 2026 -0500
+commit edc933d6540ea4fe5841c49a8aeb311e715cfae3 Fix missing homepage URL route (#19) Madison Sujanani Sun Dec 6 16:06:40 2026 -0500
+commit 7d9334847816b2ff1de4a8b02c2246b733b488f3 Add homepage navigation regression test (#19) Madison Sujanani Sun Dec 6 16:04:16 2026 -0500
+commit 2cf8a120ba140ac12a7cb20a871ee2e133cd51b1 Fix missing login and registration stylesheet Madison Sujanani Sun Dec 6 15:56:04 2026 -0500
+commit eb6ea436fa41571b91d5c6b824bb240633e53a90 Fix SQLite connection resource management (#17) Madison Sujanani Sun Dec 6 15:27:18 2026 -0500
+commit 44a0f963f2e38ebda023de5f31613d654d075570 Add report submission and search integration tests Madison Sujanani Sun Dec 6 15:02:16 2026 -0500
+commit 5d7bf7c773ce35705c708e9b592385ac5df0b510 Add database storage and validation tests Madison Sujanani Sun Dec 6 15:02:05 2026 -0500
+commit 2a54f76a72e7d2ffbcc9977470834d19c6ac505b Fix registration when default user group is missing Madison Sujanani Sun Dec 6 14:26:52 2026 -0500
+commit c24ee187c26b88e89415f64007d3c5f7c131e175 Add regression test for missing default user group Madison Sujanani Sun Dec 6 14:19:15 2026 -0500
+commit b2a263c4d27106169af6b7dba4f702b1432255b0 Fix registration validation variable initialization Madison Sujanani Sun Dec 6 14:09:40 2026 -0500
+commit 005c38114a55f8a104b9cd24428204e2ba07d924 Add authentication and registration integration tests Madison Sujanani Sun Dec 6 13:55:18 2026 -0500
+commit 5059a4e0ed84522fa1503a13a41168bc0f40461f On main: !!GitHub_Desktop<main> Madison Sujanani Sun Dec 6 13:40:35 2026 -0500
+commit c737f637a4a3c0cd0117b9006d902355f4f0d727 index on main: 1748b66 Enhance signup and login functions with comments Madison Sujanani Sun Dec 6 13:40:35 2026 -0500
+commit 1748b66acb8270625c0ebde969a1683de55662ca Enhance signup and login functions with comments Desireread Thu Dec 3 20:48:17 2026 -0500
+commit 2b84f103242f8b2fdc669c46cf7946e14d555ece Update README with clearer run instructions Desireread Thu Dec 3 08:38:32 2026 -0500
+commit 936547ad9b92e6566924eb97ce8a2e3306153346 Update signup view to include form data Desireread Thu Dec 3 08:01:30 2026 -0500
+commit 42f8d9c62f6918b845c46a47cad6638acfd654d4 Update stylesheet path in signup.html Desireread Thu Dec 3 07:56:33 2026 -0500
+commit d5ea877c910cabcf5d3a6c87e22fff65b8eb4551 Update stylesheet path in login.html Desireread Thu Dec 3 07:56:09 2026 -0500
+commit 045b645039a895d5d378a39d2b5f1751b6acf340 Change render to redirect after user signup and login Desireread Thu Dec 3 07:54:19 2026 -0500
+commit 0e9c8eb66ad4e0b652dbc997491dd90d059f6247 Move import statement for create_groups Desireread Thu Dec 3 07:51:19 2026 -0500
+commit b64a26deab8efce3dfe7e6f0d5326d6e0bd7630e Remove print statement in permissions.py Desireread Wed Dec 2 22:06:40 2026 -0500
+commit 79e794e8c526c1b2f140bd177db9925568eb9c8d Update README with additional run instructions Desireread Wed Dec 2 22:05:58 2026 -0500
+commit 9771f8302cc0b44c284c6e53dcac50bc636f9c17 Update README with migration and run instructions Desireread Wed Dec 2 22:05:40 2026 -0500
+commit 59c60c20c009315ad0c73a60aa75983757031c59 Initialize Django settings and create user groups Desireread Wed Dec 2 22:05:01 2026 -0500
+commit f3e2977ac772e7cbdd797d04785fd8575da16173 Add print statement for user groups initialization Desireread Wed Dec 2 22:03:36 2026 -0500
+commit 4e1fc79eb3cdebc617a8c0e189c1028f75193304 Update render paths and redirect in views Desireread Wed Dec 2 22:00:36 2026 -0500
+commit aea2b6b8ed14828ca081b942b6e4ff362f438117 Rename accounts/signup.html to accounts/templates/accounts/signup.html Desireread Wed Dec 2 21:57:43 2026 -0500
+commit 68fd3a65619447bcc94ea4f9194e010ef34bd209 Rename accounts/login.html to accounts/templates/accounts/login.html Desireread Wed Dec 2 21:57:03 2026 -0500
+commit 684f6f3b160600d61cf554e3caa0da67f4fb4cf7 Add accounts URL path to urlpatterns Desireread Wed Dec 2 21:56:13 2026 -0500
+commit 4b318f3c724cf6f556135ac5fcf4b6a85962e0a3 Fix syntax error in report_list view Desireread Wed Dec 2 21:55:35 2026 -0500
+commit 344849ca8ee984135be70a62586089632ec42946 Delete User.py Desireread Wed Dec 2 17:08:18 2026 -0500
+commit 82cc7ecdb9bc4f247f2a8e3428bf58412eacd5c5 Rename style.css to accounts/static/style.css Desireread Wed Dec 2 17:07:07 2026 -0500
+commit c7ebe11ebc2735c6ce5e8e20ceda2d84b1030dae Delete signup.py Desireread Wed Dec 2 17:06:32 2026 -0500
+commit 594718dd4f0470bf63a9b321d584708027bdba90 Delete login.py Desireread Wed Dec 2 17:06:16 2026 -0500
+commit 10318ec94a03ad1cd5eeea08a9d680e90690806e Rename login.html to accounts/login.html Desireread Wed Dec 2 17:01:58 2026 -0500
+commit b2926ec0ac3957d5274ef91309bcb882a4548aaf Rename signup.html to accounts/signup.html Desireread Wed Dec 2 17:01:20 2026 -0500
+commit 129ce57a471aea8877029b0f2ededff9b86b38df Update signup form to use Django template tags Desireread Wed Dec 2 17:00:36 2026 -0500
+commit e679639253bf33a2a92d19e2113953d7bab196ff Refactor login.html for Django template compatibility Desireread Wed Dec 2 16:59:40 2026 -0500
+commit 4c1074e4ceb03727416d03b2bf2d89cbdd68ccd5 Add CSRF token to login.html Desireread Wed Dec 2 16:58:13 2026 -0500
+commit e63a770529aab2ebad7f014c69a226b63ee7577c Add CSRF token to signup.html Desireread Wed Dec 2 16:57:57 2026 -0500
+commit 9fe52e0367821fe88e8247433f09c847eea14ac2 Fix user creation and login functionality Desireread Wed Dec 2 16:55:48 2026 -0500
+commit 571039571cafa9f13f19208404f03f51a86170c0 Implement create_groups function for user groups Desireread Wed Dec 2 16:37:47 2026 -0500
+commit b64825f7cc16266ac354543ac0b4788cc28e4de2 Add URL patterns for signup and login views Desireread Wed Dec 2 16:15:27 2026 -0500
+commit 53cb10f9e38fc1f67c2b25ebe7ed28bd58e8ac9c Fix signup and login functionality in views.py Desireread Wed Dec 2 16:11:17 2026 -0500
+commit 4de4d32a337cfdf646b5ea770281df483674dce8 Merge pull request #14 from mads966/feature/report-frontend kcambra23 Tue Dec 1 18:20:13 2026 -0500
+commit 165df49e4c46f83da99be853575ecb6bac780d1c Implement report submission and display frontend Kaylee Cambra Tue Dec 1 18:11:21 2026 -0500
+commit 2eae5ab099ece108d25e36d7dfc02a39a63547ec Add self parameter to User class methods Desireread Mon Nov 30 19:40:45 2026 -0500
+commit 509a5ec59320a9e49599ec92f436abeaaf82dba2 Implement user role methods and report handling Desireread Mon Nov 30 19:37:11 2026 -0500
+commit c3a4b4902a3a78e75a7633850c5c468869c83df9 Create User.py Desireread Mon Nov 30 19:22:58 2026 -0500
+commit c4dcaf4dfef456a37bb46ef4b182c335562cb165 Register login blueprint in signup.py Desireread Mon Nov 30 18:25:33 2026 -0500
+commit e78f1a69263332063d6d4bb2f6558afc528ca005 Create login.html with form and error messages Desireread Mon Nov 30 18:24:11 2026 -0500
+commit 43e42ea5242116ecc72518f12c5f6a79b632035b Refactor login system to use Flask and session management Desireread Mon Nov 30 18:23:36 2026 -0500
+commit 222f9141eaeac8902f6b2a234881554b141f0e0c Refactor signup.py to use Flask for signup Desireread Mon Nov 30 18:19:26 2026 -0500
+commit bc6314d18f631861be0ca2dcc49fab0715c49aec Add initial styles for signup form Desireread Mon Nov 30 18:17:37 2026 -0500
+commit cdd5d6d0db75866fc815197fa394097c021011aa Add signup.html for user registration form Desireread Mon Nov 30 18:10:53 2026 -0500
+commit a3fc70c9a505578a2c5468d1e38e9632ad8cd235 Modify getLoginInfo to accept username and password Desireread Mon Nov 30 17:43:27 2026 -0500
+commit 9c7c40ac80429cc6310b2a825ae5aeca79f151a2 Add sign up button to the signup popup Desireread Mon Nov 30 17:42:08 2026 -0500
+commit b6b2e7138a9c86cd219aacf1da2c717bbd413c47 Refactor get_sign_up_info function parameters Desireread Mon Nov 30 17:40:16 2026 -0500
+commit 39f2742270618db794537519e25b9688536dd86d Hide password input characters in login form Desireread Mon Nov 30 17:30:39 2026 -0500
+commit d171c95ec5875d666f6599e903bff30acbb9398b Enhance sign-up window with additional fields Desireread Mon Nov 30 17:30:03 2026 -0500
+commit d33a854f277502bcb4d079f62f2b371cda1329c9 Add sign up window using Tkinter Desireread Mon Nov 30 17:20:05 2026 -0500
+commit 2bd6ac786d1b5ad54e1e9b8c364f38dae67e0d53 Refactor login_popup to login function Desireread Mon Nov 30 17:11:50 2026 -0500
+commit 84cd0243b5b90ef6c0d043ca83ccf2a9b78fa56e Improve UI spacing and update error messages Desireread Mon Nov 30 17:09:53 2026 -0500
+commit 326a3948092581eeacd536b3fe30ca47c164792a Create main.py longboi420 Mon Nov 30 16:52:03 2026 -0500
+commit 697ccfe992c80c7d0bed7d755c01e717d8122ec1 Refactor login popup layout and functionality Desireread Mon Nov 30 16:47:57 2026 -0500
+commit 3546d6b075166f86037a5002cd40577a9a686b09 Create login.py Desireread Mon Nov 30 16:13:03 2026 -0500
+commit 629633839faaf4e4016153364970a31747aae1ce Create database.py longboi420 Sun Nov 29 17:34:16 2026 -0500
+commit cd5f122ec23a324d9eb65e270e3bb6bc9b3f3f5c Create database.py longboi420 Fri Nov 13 20:36:51 2026 -0500
+commit e8a25f1593f4e9bbb4e59409bdb10ee3d5b9768b chore: add requirements.txt Madison Sujanani Thu Oct 29 10:55:48 2026 -0400
+commit 6364413535cb167424ee0087895b5ce232fdec75 chore: django project skeleton Madison Sujanani Thu Oct 29 10:51:06 2026 -0400
+commit 375de66088d240850f056b2b73a29a0fb91593a4 Initial commit Madison Sujanani Thu Oct 29 10:36:42 2026 -0400
